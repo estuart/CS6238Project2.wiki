@@ -6,7 +6,7 @@
     Request Body: { 
         'document': '${documentBitStream}',
         'documentName': '${documentName}',
-        'securityFlag': '${'NONE', 'INTEGRITY', 'CONFIDENTIALITY'}
+        'securityFlag': '${'NONE', 'INTEGRITY', 'CONFIDENTIALITY'}'
     }
     ```
 * **GET** `/s2dr/document/${documentId}`
