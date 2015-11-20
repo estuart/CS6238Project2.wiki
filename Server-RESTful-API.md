@@ -6,9 +6,11 @@
     Request Body: { 
         'document': '${documentBitStream}',
         'documentName': '${documentName}',
-        'securityFlag': '${'NONE', 'INTEGRITY', 'CONFIDENTIALITY'}'
+        'securityFlag': '${securityFlag}'
     }
     ```
+    * The server will enforce that the securityFlag param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
+    
 * **GET** `/s2dr/document/${documentId}`
     * Download a document specified by `${documentId}`
     * Will return a 404 if there is not a document with the given `${documentId}`
