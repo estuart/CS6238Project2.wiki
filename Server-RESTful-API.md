@@ -21,10 +21,11 @@
     ```
     Request Body {
         'permission': '${permission}',
-        'clientId': '${clientId}',
-        'canPropogate': '${canPropogate}'
+        'userId': ${userId},
+        'canPropogate': ${canPropogate}
     }
     ```
+    * The `userId` parameter should be an integer
     * The server will enforce that the `permission` param is "READ", "WRITE", "BOTH", or "OWNER"
     * The server will enforce that the `canPropogate` param is either "true" or "false"
 * **DELETE** `/s2dr/document/${documentId}`
