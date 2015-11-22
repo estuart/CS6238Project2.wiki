@@ -1,3 +1,15 @@
+**Note:** All requests will fail with HTTP status `401-Unauthorized` if not "logged-in"
+
+* **POST** `/s2dr/login`
+    * Authenticates as user and begins a session
+    * Request Body (must be of type `form-data`):
+    ```
+    Request Body: {
+        'username': '${username}',
+        'password': '${password}'
+    }
+    ```
+    * Will return a 200 upon successful login
 * **POST** `/s2dr/upload`
     * Adds a document to the server
     * Will return a 201 upon successfully saving the document. The response header's "Location" field will hold the URI to access the document.
@@ -31,3 +43,6 @@
 * **DELETE** `/s2dr/document/${documentId}`
     * Deletes the document specified by `${documentId}`
     * Will return a 200 upon successful deletion
+* **POST**: `/s2dr/logout`
+    * Ends the current session for the user
+    * Will return a 200 upon successful logout
