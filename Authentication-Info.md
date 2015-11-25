@@ -1,6 +1,8 @@
 The tomcat8 servlet container is configured to force client authentication in order to connect to the server, meanint that **every request to the servlet *must* have a X.509 cert attached**. This includes the "login" request to authenticate a user to the server.
 
-For testing the servlet in Postman, a client cert (`.p12` file generated and signed by our AWS CA) must first be added to the Mac Keychain. Then, when you make request to the servlet (`https://hostName:8443/s2dr/whatever`), Postman (Chrome actually) will ask you to select a cert. Select one of the client certs previously added to the Mac Keychain, and that cert will be used for all requests in that particular Chrome/Postman "instance" (i.e. if you close both Chrome and Postman, and then re-open you will be asked to choose the cert again). Opening a new Postman tab *does not* allow you to test with two certs.
+For testing the servlet in Postman, a client cert (`.p12` file generated and signed by our AWS CA) must first be added to the Mac Keychain (password "changeit"). Then, when you make request to the servlet (`https://hostName:8443/s2dr/whatever`), Postman (Chrome actually) will ask you to select a cert. Select one of the client certs previously added to the Mac Keychain, and that cert will be used for all requests in that particular Chrome/Postman "instance" (i.e. if you close both Chrome and Postman, and then re-open you will be asked to choose the cert again). Opening a new Postman tab *does not* allow you to test with two certs.
+
+It would probably be beneficial to keep a directory on the AWS instance of shared client PKCS12 files. As a convention, let's give all PKCS12 files in that directory of password of "changeit".
 
 I am not sure how this process (attaching a cert to requests) will work for the Python client scripts, but as mentioned above, **the cert must be attached to all requests**...not just the login.
 
