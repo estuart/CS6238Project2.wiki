@@ -2,13 +2,7 @@
 
 * **POST** `/s2dr/login`
     * Authenticates as user and begins a session
-    * Request Body (must be of type `form-data`):
-    ```
-    Request Body: {
-        'username': '${username}',
-        'password': '${password}'
-    }
-    ```
+    * The request body should be empty. The server uses the client X.509 certificate in the request to authenticate the user.
     * Will return a 200 upon successful login
 * **POST** `/s2dr/upload`
     * Adds a document to the server
