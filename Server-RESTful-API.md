@@ -17,10 +17,10 @@
     ```
     * The server will enforce that the securityFlag param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
     
-* **GET** `/s2dr/document/${documentId}`
-    * Download a document specified by `${documentId}`
-    * Will return a 404 if there is not a document with the given `${documentId}`
-* **PUT** `/s2dr/document/${documentId}`
+* **GET** `/s2dr/document/${documentName}`
+    * Download a document specified by `${documentName}`
+    * Will return a 404 if there is not a document with the given `${documentName}`
+* **PUT** `/s2dr/document/${documentName}`
     * Allows a client to delegate permissions
     * Will return a 200 of the operation was successful
     * Request Body (must be of type `JSON(application/json)`)
@@ -34,8 +34,8 @@
     * The `userId` parameter should be an integer
     * The server will enforce that the `permission` param is "READ", "WRITE", "BOTH", or "OWNER"
     * The server will enforce that the `canPropogate` param is either "true" or "false"
-* **DELETE** `/s2dr/document/${documentId}`
-    * Deletes the document specified by `${documentId}`
+* **DELETE** `/s2dr/document/${documentName}`
+    * Deletes the document specified by `${documentName}`
     * Will return a 200 upon successful deletion
 * **POST**: `/s2dr/logout`
     * Ends the current session for the user
