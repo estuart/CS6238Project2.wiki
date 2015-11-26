@@ -33,7 +33,7 @@
     }
     ```
     * The `userId` parameter should be an integer
-    * The `timeLimitMillis` parameter should be the number of milliseconds corresponding to the time limit. For instance, if the time limit of the delegation is 30 seconds, the `timeLimitMillis` should be 30000 (30 * 1000).
+    * The `timeLimitMillis` parameter should be the number of milliseconds corresponding to the time limit. For instance, if the time limit of the delegation is 30 seconds, the `timeLimitMillis` should be 30,000 (30 * 1000).
     * The server will enforce that the `permission` param is "READ", "WRITE", "BOTH", or "OWNER"
     * The server will enforce that the `canPropogate` param is either "true" or "false"
 * **DELETE** `/s2dr/document/${documentName}`
