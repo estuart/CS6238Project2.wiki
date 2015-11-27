@@ -12,10 +12,12 @@
     Request Body: { 
         'document': '${documentBitStream}',
         'documentName': '${documentName}',
-        'securityFlag': '${securityFlag}'
+        'securityFlag': '${securityFlag1}',
+        'securityFlag`: '${securityFlag2}'
     }
     ```
-    * The server will enforce that the securityFlag param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
+    * Multiple `securityFlag` params can be included. Just name each flag as a different attribute all with the key `securityFlag`.
+    * The server will enforce that the `securityFlag` param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
     
 * **GET** `/s2dr/document/${documentName}`
     * Download a document specified by `${documentName}`
