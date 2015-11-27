@@ -13,7 +13,7 @@
         'document': '${documentBitStream}',
         'documentName': '${documentName}',
         'securityFlag': '${securityFlag1}',
-        'securityFlag`: '${securityFlag2}'
+        'securityFlag': '${securityFlag2}'
     }
     ```
     * Multiple `securityFlag` params can be included. Just name each flag as a different attribute all with the key `securityFlag`.
