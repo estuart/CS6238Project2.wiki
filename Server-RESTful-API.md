@@ -24,7 +24,8 @@
     * Will return a 404 if there is not a document with the given `${documentName}`
 * **PUT** `/s2dr/document/${documentName}`
     * Allows a client to delegate permissions
-    * Will return a 200 of the operation was successful
+    * Will return a 200 if the operation was successful
+    * Will return a 401 if the current user does not have the permission he is trying to delegate
     * Request Body (must be of type `JSON(application/json)`)
     ```
     Request Body {
