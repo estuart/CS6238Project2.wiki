@@ -1,4 +1,4 @@
-The tomcat8 servlet container is configured to force client authentication in order to connect to the server, meaning that **every request to the servlet *must* have a X.509 cert attached**. This includes the "login" request to authenticate a user to the server.
+The Tomcat 8 servlet container is configured to force client authentication in order to connect to the server, meaning that **every request to the servlet *must* have a X.509 cert attached**. This includes the "login" request to authenticate a user to the server.
 
 Once you have associated a client cert with the requests to the servlet, the client will still be considered as unauthenticated until you submit a login request. Before authenticating, any request to an endpoint *other than the login endpoint* will return an `HTTP-401` error code. To "log in", send a `POST` request to `https://${hostName}:8443/s2dr/login` (no request body params are needed. The X.509 cert is used to authenticate). On the servlet, the logging in process is as follows:
 * The servlet gets a gets the X.509 cert from the request, and builds a `X509Token` that contains the cert "subject", and the signature associated with the cert.
