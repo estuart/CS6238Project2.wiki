@@ -1,11 +1,5 @@
 The tomcat8 servlet container is configured to force client authentication in order to connect to the server, meaning that **every request to the servlet *must* have a X.509 cert attached**. This includes the "login" request to authenticate a user to the server.
 
-For testing the servlet in Postman, a client cert (`.p12` file generated and signed by our AWS CA) must first be added to the Mac Keychain (password "changeit"). Then, when you make a request to the servlet (`https://hostName:8443/s2dr/whatever`), Postman (Chrome actually) will ask you to select a cert. Select one of the client certs previously added to the Mac Keychain, and that cert will be used for all requests in that particular Chrome/Postman "instance" (i.e. if you close both Chrome and Postman, and then re-open you will be asked to choose the cert again). Opening a new Postman tab *does not* allow you to test with two certs.
-
-It would probably be beneficial to keep a directory on the AWS instance of shared client PKCS12 files. As a convention, let's give all PKCS12 files in that directory of password of "changeit". When generating these client certs, the "common name" will be used as the "username" of users/clients.
-
-I am not sure how this process (attaching a cert to requests) will work for the Python client scripts, but as mentioned above, **the cert must be attached to all requests**, not just the login.
-
 Once you have associated a client cert with the requests to the servlet, the client will still be considered as unauthenticated until you submit a login request. Before authenticating, any request to an endpoint *other than the login endpoint* will return an `HTTP-401` error code. To "log in", send a `POST` request to `https://hostName:8443/s2dr/login` (no request body params are needed. The X.509 cert is used to authenticate). On the servlet, the logging in process is as follows:
 * The servlet gets a gets the X.509 cert from the request, and builds a `X509Token` that contains the cert "subject", and the signature associated with the cert.
 * The servlet then attempts to log in by seeing if there is a row in the `s2dr.Users` table where `username` corresponds to the subject's common name, and where `signature` corresponds to the signature.
