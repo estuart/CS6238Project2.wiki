@@ -12,19 +12,24 @@
     Request Body: { 
         'document': '${documentBitStream}',
         'documentName': '${documentName}',
-        'securityFlag': '${securityFlag1}',
-        'securityFlag': '${securityFlag2}',
+        'securityFlags': '${securityFlag1},${securityFlag2}',
         'signature': '${signatureBitStream}'
     }
     ```
-    * Multiple `securityFlag` params can be included. Just name each flag as a different attribute all with the key `securityFlag`.
-    * The server will enforce that the `securityFlag` param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
+    * Multiple security flag params can be included. The `securityFlags` param should be a comma delimited list of the params.
+    * The server will enforce that the a `securityFlag` param is "NONE", "INTEGRITY", or "CONFIDENTIALITY"
     
 * **GET** `/s2dr/document/${documentName}`
     * Download a document specified by `${documentName}`
     * Will return a 404 if there is not a document with the given `${documentName}`
     * Will return a 404 if the server cannot verify the RSA-SHA256 signature of the document. This should probably be a different status code.
     * Will return a 401 if the user lacks READ permission.
+    * Will return a 200 along with the document if the other cases did not occur
+* **GET** `/s2dr/document/${documentName}/signature`
+    * Download the signature of a document specified by `${documentName}`
+    * Will return a 404 if there is not a document with the given `${documentName}`
+    * Will return a 401 if the user lacks READ permission.
+    * Will return a 200 along with the signature of the document if the other cases did not occur
 * **PUT** `/s2dr/document/${documentName}`
     * Allows a client to delegate permissions
     * Will return a 200 if the operation was successful
